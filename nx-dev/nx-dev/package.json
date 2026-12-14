@@ -15,7 +15,7 @@
     "@nx/nx-dev-ui-video-courses": "workspace:*",
     "@nx/nx-dev-util-ai": "workspace:*",
     "@supabase/supabase-js": "^2.26.0",
-    "@tailwindcss/postcss": "catalog:tailwind",
+    "@tailwindcss/postcss": "4.1.15",
     "@tailwindcss/typography": "0.5.16",
     "ai": "3.0.19",
     "gpt3-tokenizer": "catalog:",

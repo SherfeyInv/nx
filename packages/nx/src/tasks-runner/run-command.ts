@@ -12,7 +12,7 @@ import {
 import { ProjectGraph } from '../config/project-graph';
 import { Task, TaskGraph } from '../config/task-graph';
 import { TargetDependencyConfig } from '../config/workspace-json-project-json';
-import { daemonClient } from '../daemon/client/client';
+import { daemonClient } from '../daemon/client';
 import { globalSpinner } from '../utils/spinner';
 import { createTaskHasher } from '../hasher/create-task-hasher';
 import {
@@ -38,10 +38,6 @@ import {
   configurationsOf,
   type UltracacheConfigurationOutcome,
 } from '../ultracache/store';
-import {
-  createNxKeyLicenseeInformation,
-  getNxKeyInformation,
-} from '../utils/nx-key';
 import {
   isLogGroupingEnabled,
   isStaticOutputStyle,
@@ -604,11 +600,6 @@ export async function runTasksForCommand(
   taskStatuses?: Record<string, TaskStatus>;
   completed: boolean;
 }> {
-  // Kick off the license lookup in the background so it overlaps with task
-  // execution. The log itself is deferred to the print site below so it
-  // never lands in the middle of task output.
-  const nxKeyPromise = getNxKeyInformation().catch(() => null);
-
   const { projectGraph, taskGraph } = await ensureWorkspaceIsInSyncAndGetGraphs(
     currentProjectGraph,
     nxJson,
@@ -672,9 +663,6 @@ export async function runTasksForCommand(
     }
 
     await printConfigureAiAgentsDisclaimer();
-
-    const nxKey = await nxKeyPromise;
-    if (nxKey) logger.log(createNxKeyLicenseeInformation(nxKey));
 
     return {
       taskResults,

@@ -6,7 +6,7 @@
     "@astrojs/check": "^0.9.10",
     "@astrojs/markdoc": "^2.0.9",
     "@astrojs/markdown-remark": "^7.3.1",
-    "@astrojs/netlify": "^8.2.5",
+    "@astrojs/netlify": "^8.2.7",
     "@astrojs/react": "^6.0.5",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/starlight": "0.42.0",

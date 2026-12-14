@@ -84,7 +84,7 @@
     "semver": "catalog:"
   },
   "devDependencies": {
-    "nuxt": "^3.21.10",
+    "nuxt": "^4.0.0",
     "nx": "workspace:*"
   },
   "peerDependencies": {
